@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maxime Gally · Maître d'armes</title>
+<title>Maxime Galy · Maître d'armes</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style>
-/* Maxime Gally, version noire. Même structure que la Maison d'armes, mais en noir, typo Archivo (sans empattement, large pour les titres), couleurs du Masque de Fer : bleu nuit, or et blanc. */
+/* Maxime Galy, version noire. Même structure que la Maison d'armes, mais en noir, typo Archivo (sans empattement, large pour les titres), couleurs du Masque de Fer : bleu nuit, or et blanc. */
 :root{
   --noir:#070E1D;--s1:#0C1630;--s2:#122042;--s3:#1B2C55;
   --blanc:#F4F1E8;--gris:#8E97AE;--gris2:#56617D;
@@ -211,7 +211,7 @@ em{font-style:normal}
 .temps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .temps>div{padding:30px 28px;border-radius:24px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--filet);display:flex;flex-direction:column}
 .temps .n{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--rouge)}
-.temps h4{font-size:30px;line-height:1;margin-top:40px}
+.temps h4{font-size:clamp(22px,1.8vw,28px);line-height:1;margin-top:40px}
 .temps p{color:var(--gris);margin-top:12px;font-size:15px}
 .temps .d{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:28px}
 .temps .d i{height:4px;border-radius:4px;background:var(--blanc);width:calc(var(--m) * 2.6px)}
@@ -365,7 +365,7 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
       <a class="cap u hm" href="#seance">La séance</a>
       <a class="cap u hm" href="#maitre">Le maître</a>
     </nav>
-    <a class="wm" href="#top" aria-label="Maxime Gally, accueil"><b>Maxime Gally</b><span>Maître d'armes · Lyon</span></a>
+    <a class="wm" href="#top" aria-label="Maxime Galy, accueil"><b>Maxime Galy</b><span>Maître d'armes · Lyon</span></a>
     <nav class="r" aria-label="Réservation">
       <a class="cap u hm" href="#calendrier">Calendrier</a>
       <button class="btn sm" data-book>Réserver</button>
@@ -391,7 +391,7 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
     <div class="tx wrap">
       <p class="cap fade" style="animation-delay:.2s">Maître d'armes diplômé d'État · Lyon</p>
       <h1><span class="ln"><span style="animation-delay:.3s">L'escrime,</span></span><span class="ln"><span style="animation-delay:.42s"><em>chez vous.</em></span></span></h1>
-      <p class="sub fade" style="animation-delay:.7s">Maxime Gally intervient dans les écoles, les structures de santé et les entreprises. Il apporte tout le matériel ; vous choisissez un format et une date.</p>
+      <p class="sub fade" style="animation-delay:.7s">Maxime Galy intervient dans les écoles, les structures de santé et les entreprises. Il apporte tout le matériel ; vous choisissez un format et une date.</p>
       <div class="cta fade" style="animation-delay:.85s"><a class="btn r" href="#formats">Voir mes services<svg class="ar" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a><button class="btn o" data-book>Réserver une date</button></div>
     </div>
     <div class="side cap fade" style="animation-delay:1s"><span>Lyon &amp; Métropole</span><span>Paris pour les entreprises</span></div>
@@ -402,7 +402,7 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
   <div class="pub">
     <div class="wrap">
       <a href="#formats" data-tab="ecoles"><div><b>Écoles</b><span class="mute">Du CE2 au lycée, cycle EPS · dès 220 €</span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
-      <a href="#formats" data-tab="sante"><div><b>Santé</b><span class="mute">Sport-santé, seniors, établissements · dès 180 €</span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
+      <a href="#formats" data-tab="sante"><div><b>Santé</b><span class="mute">Cancer du sein, handicap, fauteuil · dès 180 €</span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
       <a href="#formats" data-tab="entreprises"><div><b>Entreprises</b><span class="mute">Séminaires et cohésion · dès 690 € HT</span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
     </div>
   </div>
@@ -410,7 +410,7 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
   <section class="sp light">
     <div class="wrap"><div class="mf rv">
       <p class="cap eye">L'escrime, autrement</p>
-      <p class="big">Un masque, une lame, et tout le monde repart à égalité. Depuis Lyon, Maxime Gally fait découvrir l'escrime aux élèves, aux patients et aux équipes, <em>avec l'exigence d'une salle d'armes et le plaisir de transmettre.</em></p>
+      <p class="big">Un masque, une lame, et tout le monde repart à égalité. Depuis Lyon, Maxime Galy fait découvrir l'escrime aux élèves, aux patients et aux équipes, <em>avec l'exigence d'une salle d'armes et le plaisir de transmettre.</em></p>
       <div class="facts">
         <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg></i><b>Diplômé d'État</b><span>DEJEPS, maître d'armes</span></div>
         <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20L20 4M15 4h5v5"/><circle cx="6" cy="18" r="2"/></svg></i><b>Tout fourni</b><span>Masques, vestes et armes</span></div>
@@ -471,18 +471,18 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
     <div class="wrap rv">
       <p class="cap" style="margin:0 0 36px">Le mot du maître</p>
       <blockquote>Sur la piste, on oublie les rôles et les titres. <em>On apprend à observer, à oser, à faire confiance.</em></blockquote>
-      <p class="cap">Maxime Gally</p>
+      <p class="cap">Maxime Galy</p>
     </div>
   </section>
 
   <section class="sp light" id="seance">
     <div class="wrap">
-      <div class="seance-h"><div><p class="cap eye">La séance</p><h2 class="h2">Quatre-vingt-dix minutes, <em>quatre temps</em></h2></div><p class="mute" style="max-width:40ch">Le déroulé d'une séance découverte, pour une classe, un groupe santé ou une équipe.</p></div>
+      <div class="seance-h"><div><p class="cap eye">La séance</p><h2 class="h2">Soixante minutes, <em>quatre temps</em></h2></div><p class="mute" style="max-width:40ch">Chaque séance dure 60 minutes. La troisième partie est pensée pour les écoles, la quatrième pour les interventions en centre de santé.</p></div>
       <div class="temps">
-        <div class="rv"><span class="n">TEMPS 01</span><h4>Le salut</h4><p>Accueil, équipement, règles de sécurité. On salue l'adversaire, l'arbitre et le public.</p><div class="d"><i style="--m:10"></i><span class="cap mute">10 min</span></div></div>
-        <div class="rv"><span class="n">TEMPS 02</span><h4>La garde</h4><p>Position, marche, retraite, fente. On apprend à gérer la distance.</p><div class="d"><i style="--m:15"></i><span class="cap mute">15 min</span></div></div>
-        <div class="rv"><span class="n">TEMPS 03</span><h4>L'assaut</h4><p>Assauts guidés en binômes, chacun à son rythme. Tout le monde se prend au jeu.</p><div class="d"><i style="--m:35"></i><span class="cap mute">35 min</span></div></div>
-        <div class="rv"><span class="n">TEMPS 04</span><h4>La poule</h4><p>Un mini-tournoi collectif, puis un temps pour partager ce qu'on a ressenti.</p><div class="d"><i style="--m:30"></i><span class="cap mute">30 min</span></div></div>
+        <div class="rv"><span class="n">PARTIE 01</span><h4>Échauffement</h4><p>Échauffement par les déplacements : marche, retraite, fente. On apprend à gérer la distance.</p><div class="d"><i style="--m:14"></i><span class="cap mute">10 min</span></div></div>
+        <div class="rv"><span class="n">PARTIE 02</span><h4>Assaut et technique</h4><p>Travail de la technique, puis assauts guidés en binômes, chacun à son rythme.</p><div class="d"><i style="--m:35"></i><span class="cap mute">25 min</span></div></div>
+        <div class="rv"><span class="n">PARTIE 03 · ÉCOLES</span><h4>Le jeu</h4><p>Un jeu ou un mini-tournoi collectif pour finir dans le plaisir.</p><div class="d"><i style="--m:21"></i><span class="cap mute">15 min</span></div></div>
+        <div class="rv"><span class="n">PARTIE 04 · CENTRES DE SANTÉ</span><h4>Étirements et échange</h4><p>Retour au calme, étirements et un temps pour partager ce qu'on a ressenti.</p><div class="d"><i style="--m:14"></i><span class="cap mute">10 min</span></div></div>
       </div>
       <div class="steps">
         <div class="step rv"><div class="k"><b>01<em>.</em></b><span class="cap mute">Choisir</span></div><h4>Un format</h4><p>Un public, une durée, un prix affiché.</p></div>
@@ -494,7 +494,7 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
 
   <section class="sp" id="maitre">
     <div class="wrap mt">
-      <div class="por"><div class="ph"><img src="maxime.jpg" alt="Portrait de Maxime Gally en costume, tenant son diplôme d'État"><span class="badge">Diplômé d'État</span></div><p class="cap"><span>Maxime Gally</span><span>Lyon</span></p></div>
+      <div class="por"><div class="ph"><img src="maxime.jpg" alt="Portrait de Maxime Galy en costume, tenant son diplôme d'État"><span class="badge">Diplômé d'État</span></div><p class="cap"><span>Maxime Galy</span><span>Lyon</span></p></div>
       <div>
         <p class="cap eye">Le maître d'armes</p>
         <h2 class="h2">L'exigence, <em>et le plaisir de transmettre</em></h2>
@@ -506,7 +506,7 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
           <div><span>Depuis 2023</span><p><strong>Maître d'armes</strong><span>Masque de Fer de Lyon</span></p></div>
           <div><span>2022 – 2024</span><p><strong>Maître d'armes en alternance</strong><span>Aviron Bayonnais</span></p></div>
         </div>
-        <p class="sig">Maxime Gally</p>
+        <p class="sig">Maxime Galy</p>
       </div>
     </div>
   </section>
@@ -559,7 +559,7 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
       <div><h5 class="cap">La maison</h5><ul><li><a href="#savoir-faire">Savoir-faire</a></li><li><a href="#maitre">Le maître</a></li><li><a href="#calendrier">Calendrier</a></li></ul></div>
       <div><h5 class="cap">Lyon</h5><ul><li>Lyon &amp; Métropole</li><li>Paris pour les entreprises</li><li>France sur demande</li></ul></div>
     </div>
-    <p class="fwm">Maxime Gally</p>
+    <p class="fwm">Maxime Galy</p>
     <div class="fleg"><span>Maître d'armes · Lyon</span><span>Proposition de site · bleu, or et blanc</span></div>
   </div>
 </footer>
@@ -601,17 +601,17 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
   // formats
   const F={
     ecoles:{lab:'Une école',sub:'Primaire, collège, lycée · Lyon et Métropole',items:[
-      {t:'Séance découverte',m:'1 h 30 · une classe, jusqu\'à 30 élèves',p:'220 €',u:'la séance',inc:['Initiation complète, du salut à la poule','Matériel adapté à l\'âge','Idéale pour une première fois']},
+      {t:'Séance découverte',m:'60 min · une classe, jusqu\'à 30 élèves',p:'220 €',u:'la séance',inc:['Initiation complète, du salut à la poule','Matériel adapté à l\'âge','Idéale pour une première fois']},
       {t:'Cycle d\'escrime',m:'6 à 10 séances · intégré à l\'EPS',p:'1 200 €',u:'les 6 séances',hi:1,inc:['Progression sur plusieurs semaines','Contenus alignés sur le programme','Rencontre finale entre élèves']},
       {t:'Journée sportive',m:'Demi-journée · plusieurs classes',p:'650 €',u:'la demi-journée',inc:['Ateliers en rotation','Fête d\'école, journée olympique','Encadrement adapté au nombre']}],
       note:'Tarifs écoles donnés en exemple, à valider. Lyon et Métropole, déplacement inclus.',
-      sl:[['9 h 00','Séance découverte','1 h 30 · une classe',0],['10 h 45','Séance découverte','1 h 30 · une classe',0],['14 h 00','Cycle d\'escrime','séance 1 sur 6',1]]},
-    sante:{lab:'Santé',sub:'Sport-santé, seniors, établissements · Lyon et Métropole',items:[
-      {t:'Séance découverte',m:'1 h · jusqu\'à 12 personnes',p:'180 €',u:'la séance',inc:['Escrime adaptée à chaque condition','Matériel léger et sécurisé, fourni','Pour essayer avant un cycle']},
-      {t:'Cycle sport-santé',m:'10 séances · petits groupes',p:'1 500 €',u:'les 10 séances',hi:1,inc:['Progression douce et suivie','Mobilité, équilibre, confiance en soi','En lien avec l\'équipe soignante']},
-      {t:'Atelier en établissement',m:'Demi-journée · public tournant',p:'550 €',u:'la demi-journée',inc:['Ehpad, centres de soins, associations','Ateliers assis ou debout','Encadrement adapté au groupe']}],
+      sl:[['9 h 00','Séance découverte','60 min · une classe',0],['10 h 30','Séance découverte','60 min · une classe',0],['14 h 00','Cycle d\'escrime','séance 1 sur 6',1]]},
+    sante:{lab:'Santé',sub:'Cancer du sein, handicap, escrime fauteuil · Lyon et Métropole',items:[
+      {t:'Cycle cancer du sein',m:'10 séances de 60 min · petits groupes',p:'1 500 €',u:'le cycle',hi:1,inc:['Escrime adaptée après un cancer du sein','Mobilité de l\'épaule et du bras, confiance en soi','En lien avec l\'équipe soignante']},
+      {t:'Escrime adaptée',m:'60 min · handicap mental, petits groupes',p:'180 €',u:'la séance',inc:['Consignes simples et repères visuels','Matériel léger et sécurisé, fourni','IME, foyers, associations']},
+      {t:'Escrime fauteuil',m:'60 min · intervention en hôpital',p:'220 €',u:'la séance',inc:['Assauts en fauteuil, face à face','Services de rééducation et de soins','Matériel adapté apporté']}],
       note:'Tarifs santé donnés en exemple, à valider. Lyon et Métropole, déplacement inclus.',
-      sl:[['10 h 00','Séance découverte','1 h · jusqu\'à 12',0],['14 h 00','Cycle sport-santé','séance 1 sur 10',1],['16 h 00','Atelier en établissement','demi-journée',2]]},
+      sl:[['10 h 00','Cycle cancer du sein','séance 1 sur 10 · 60 min',0],['14 h 00','Escrime adaptée','60 min · petit groupe',1],['16 h 00','Escrime fauteuil','60 min · en hôpital',2]]},
     entreprises:{lab:'Une entreprise',sub:'Séminaire, cohésion · Lyon, Paris, France',items:[
       {t:'La découverte',m:'90 min · 6 à 12 personnes',p:'690 €',u:'HT, le groupe',inc:['Initiation et premiers assauts','Mini-tournoi pour finir','En ouverture de séminaire']},
       {t:'Le challenge',m:'2 h 30 · jusqu\'à 20 personnes',p:'1 290 €',u:'HT, le groupe',hi:1,inc:['Équipes, poules et phases finales','Débrief sur la cohésion','Remise de prix symbolique']},
