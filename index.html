@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maxime Gally · Maison d'armes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..700;1,6..72,200..700&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Maison d'armes, version affinée. Wordmark centré, blanc / écru / bordeaux, Newsreader + Jost. Une photo par usage, le reste en dessin et en typographie. Thème clair assumé. */
+:root{
+  --blanc:#FFFFFF;--ecru:#F4F1EC;--ecru2:#EBE6DE;--encre:#151413;--gris:#7A756D;--filet:#E2DCD3;
+  --sang:#6A1B24;--sang2:#7E2430;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --sans:"Jost","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.65,0,.35,1);--out:cubic-bezier(.22,1,.36,1);
+  --g:max(24px,env(safe-area-inset-left,0px));--gr:max(24px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanc);color:var(--encre);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:90;background:var(--blanc)}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,h4,h5,ul,ol,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--sang);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1360px;margin:0 auto;padding-left:var(--g);padding-right:var(--gr)}
+.cap{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:400}
+.mute{color:var(--gris)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:300;letter-spacing:-.015em;font-optical-sizing:auto}
+em{font-style:italic}
+.h2{font-size:clamp(42px,5vw,78px);line-height:1.02}
+.h2 em{color:var(--sang)}
+.sp{padding-top:clamp(96px,11vw,160px);padding-bottom:clamp(96px,11vw,160px)}
+.eye{display:flex;align-items:center;gap:14px;color:var(--gris);margin-bottom:24px}
+.eye::before{content:"";width:28px;height:1px;background:currentColor}
+.center{text-align:center}
+.center .eye{justify-content:center}
+.center .eye::after{content:"";width:28px;height:1px;background:currentColor}
+
+/* liens et boutons */
+.u{position:relative;display:inline-block;padding-bottom:4px}
+.u::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+.u:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 30px;border-radius:999px;background:var(--encre);color:var(--blanc);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;position:relative;overflow:hidden;isolation:isolate;white-space:nowrap;transition:color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sang);transform:translateY(101%);transition:transform .6s var(--ease)}
+.btn:hover::before{transform:none}
+.btn.lt{background:var(--blanc);color:var(--encre)}
+.btn.lt:hover{color:var(--blanc)}
+.btn.o{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1px var(--encre)}
+.btn.o::before{background:var(--encre)}
+.btn.o:hover{color:var(--blanc)}
+.btn.ow{background:transparent;color:var(--blanc);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.btn.ow::before{background:var(--blanc)}
+.btn.ow:hover{color:var(--encre)}
+.btn.sm{height:42px;padding:0 20px;font-size:10.5px}
+.btn.block{width:100%}
+
+/* bandeau + en-tête */
+.ann{background:var(--encre);color:var(--blanc);text-align:center;padding:9px var(--g)}
+.ann .cap{font-size:10px}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:transform .6s var(--ease),border-color .4s}
+.hdr.sh{border-bottom-color:var(--filet)}
+.hdr.hide{transform:translateY(-100%)}
+.hdr .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:88px;transition:height .5s var(--ease)}
+.hdr.sh .wrap{height:70px}
+.hdr nav{display:flex;gap:32px;align-items:center}
+.hdr nav.r{justify-content:flex-end}
+.wm{display:flex;flex-direction:column;align-items:center;gap:5px;line-height:1}
+.wm b{font-weight:400;font-size:19px;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase}
+.wm span{font-size:9px;letter-spacing:.38em;padding-left:.38em;text-transform:uppercase;color:var(--gris)}
+.burger{display:none;width:28px;padding:8px 0}
+.burger i{display:block;height:1px;background:var(--encre);margin:6px 0}
+@media (max-width:1000px){.hdr nav .hm{display:none}.burger{display:block}.wm b{font-size:14px}.hdr .wrap{height:74px}}
+@media (max-width:420px){.hdr .btn.sm{padding:0 14px;letter-spacing:.14em}}
+.menu{position:fixed;inset:0;z-index:150;background:var(--blanc);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease),visibility 0s .8s;padding:calc(env(safe-area-inset-top,0px) + 110px) var(--gr) 40px var(--g);display:flex;flex-direction:column;justify-content:space-between}
+.menu.open{visibility:visible;clip-path:inset(0);transition:clip-path .8s var(--ease)}
+.menu li{overflow:hidden;border-bottom:1px solid var(--filet)}
+.menu li a{display:block;font-family:var(--serif);font-size:clamp(38px,8vw,64px);line-height:1.25;transform:translateY(110%);transition:transform .8s var(--out)}
+.menu.open li a{transform:none}
+.menu li:nth-child(2) a{transition-delay:.05s}.menu li:nth-child(3) a{transition-delay:.1s}.menu li:nth-child(4) a{transition-delay:.15s}.menu li:nth-child(5) a{transition-delay:.2s}
+.menu .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 28px);right:var(--gr)}
+
+/* hero */
+.hero{position:relative;height:calc(100svh - 122px);min-height:600px;max-height:980px;overflow:hidden;background:#111}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 46%;filter:grayscale(1) contrast(1.06);animation:kb 16s var(--out) both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,8,.72) 0%,rgba(10,9,8,.35) 45%,rgba(10,9,8,0) 70%),linear-gradient(0deg,rgba(10,9,8,.55),rgba(10,9,8,0) 40%)}
+.hero .tx{position:absolute;z-index:1;left:0;right:0;bottom:0;color:var(--blanc);padding-bottom:clamp(40px,6vh,72px)}
+.hero .cap{opacity:.85}
+.hero h1{font-size:clamp(54px,7.4vw,118px);line-height:.98;margin-top:22px;max-width:900px}
+.hero h1 em{font-weight:300}
+.hero .sub{max-width:520px;margin-top:24px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.86)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero .side{position:absolute;z-index:1;right:var(--gr);bottom:clamp(40px,6vh,72px);display:flex;flex-direction:column;gap:6px;text-align:right;color:rgba(255,255,255,.8)}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block;transform:translateY(105%);animation:up 1.2s var(--out) both}
+@keyframes up{to{transform:none}}
+.fade{animation:fa 1.2s var(--out) both}
+@keyframes fa{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:820px){.hero .side{display:none}.hero::after{background:linear-gradient(0deg,rgba(10,9,8,.85) 10%,rgba(10,9,8,.2) 70%)}}
+
+/* publics */
+.pub{border-bottom:1px solid var(--filet)}
+.pub .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pub a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 28px 28px 0;border-left:1px solid var(--filet);padding-left:28px;transition:background .4s}
+.pub a:first-child{border-left:0;padding-left:0}
+.pub a:hover{background:var(--ecru)}
+.pub b{display:block;font-family:var(--serif);font-weight:300;font-size:28px;line-height:1.1}
+.pub span.mute{font-size:14px}
+.pub svg{width:18px;flex:none;transition:transform .5s var(--out)}
+.pub a:hover svg{transform:translateX(4px)}
+@media (max-width:820px){.pub .wrap{grid-template-columns:minmax(0,1fr)}.pub a{border-left:0;padding-left:0;border-top:1px solid var(--filet)}.pub a:first-child{border-top:0}}
+
+/* manifeste */
+.mf{max-width:940px;margin:0 auto;text-align:center}
+.mono{width:52px;height:52px;margin:0 auto 34px;color:var(--sang)}
+.mf p.big{font-family:var(--serif);font-size:clamp(28px,3vw,42px);line-height:1.3;font-weight:300}
+.mf p.big em{color:var(--sang)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--filet)}
+.facts div{padding:28px 20px 0;border-left:1px solid var(--filet)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.4vw,50px);line-height:1}
+.facts span{display:block;margin-top:10px;color:var(--gris);font-size:14px}
+@media (max-width:620px){.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-left:0;border-bottom:1px solid var(--filet);padding:22px 0}}
+
+/* formats : la carte */
+.carte{background:var(--ecru)}
+.fh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:999px;background:var(--blanc);box-shadow:inset 0 0 0 1px var(--filet);position:relative}
+.tabs button{position:relative;z-index:1;height:44px;padding:0 22px;border-radius:999px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;transition:color .4s}
+.tabs button[aria-selected="true"]{color:var(--blanc)}
+.tabs .th{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--encre);transition:transform .55s var(--out),width .55s var(--out)}
+.menu-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.item{position:relative;background:var(--blanc);border-radius:18px;padding:36px 32px 32px;display:flex;flex-direction:column;transition:transform .6s var(--out),box-shadow .6s var(--out)}
+.item:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(21,20,19,.28)}
+.item .no{display:flex;justify-content:space-between;align-items:center;color:var(--gris)}
+.item .no i{font-style:normal;font-family:var(--serif);font-size:22px;color:var(--sang)}
+.item .tag{height:26px;padding:0 12px;border-radius:999px;background:var(--sang);color:#fff;display:inline-flex;align-items:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.item h3{font-size:clamp(32px,2.8vw,42px);line-height:1.05;margin-top:40px}
+.item .m{margin-top:10px;color:var(--gris);font-size:14.5px}
+.item .pr{display:flex;align-items:baseline;gap:10px;margin-top:30px;padding-top:24px;border-top:1px solid var(--filet)}
+.item .pr b{font-family:var(--serif);font-weight:300;font-size:48px;line-height:1;letter-spacing:-.02em}
+.item .pr span{font-size:13.5px;color:var(--gris)}
+.item ul{margin:22px 0 32px;display:grid;gap:9px}
+.item li{display:flex;gap:12px;font-size:15px;color:#3A3835}
+.item li::before{content:"";width:14px;height:1px;background:var(--sang);flex:none;margin-top:13px}
+.item .btn{margin-top:auto}
+.item.hi{background:var(--encre);color:var(--blanc)}
+.item.hi .m,.item.hi .pr span,.item.hi .no{color:rgba(255,255,255,.6)}
+.item.hi .no i{color:#E5A9B0}
+.item.hi li{color:rgba(255,255,255,.85)}
+.item.hi li::before{background:#E5A9B0}
+.item.hi .pr{border-color:rgba(255,255,255,.15)}
+.menu-c.sw .item{animation:fa .7s var(--out) both}.menu-c.sw .item:nth-child(2){animation-delay:.06s}.menu-c.sw .item:nth-child(3){animation-delay:.12s}
+.fnote{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:32px;color:var(--gris);font-size:14px}
+.fnote a{color:var(--encre)}
+@media (max-width:960px){.menu-c{grid-template-columns:minmax(0,1fr)}.item h3{margin-top:26px}}
+
+/* savoir-faire */
+.sf-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end}
+.sf-h>p{max-width:46ch;justify-self:end;color:var(--gris)}
+.foil{margin-top:72px;overflow-x:auto}
+.foil svg{display:block;width:100%;min-width:760px;height:auto}
+.foil .p{cursor:pointer}
+.foil .p .lbl{transition:fill .3s}
+.foil .p circle{fill:var(--blanc);stroke:var(--sang);transition:fill .3s}
+.foil .p:hover .lbl,.foil .p.on .lbl{fill:var(--sang)}
+.foil .p:hover circle,.foil .p.on circle{fill:var(--sang)}
+.foil .dw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 2.4s var(--ease)}
+.foil.in .dw{stroke-dashoffset:0}
+.pinfo{margin-top:30px;min-height:3.4em;max-width:62ch;font-family:var(--serif);font-size:23px;line-height:1.45}
+.pinfo b{font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase;display:block;margin-bottom:6px;color:var(--sang)}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--filet)}
+.specs div{padding:24px 24px 0 0}
+.specs div+div{padding-left:24px;border-left:1px solid var(--filet)}
+.specs b{display:block;font-family:var(--serif);font-weight:300;font-size:48px;line-height:1}
+.specs span{color:var(--gris);font-size:14px}
+@media (max-width:860px){.sf-h{grid-template-columns:minmax(0,1fr)}.sf-h>p{justify-self:start}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.specs div:nth-child(3){padding-left:0;border-left:0}.specs div:nth-child(n+3){margin-top:24px}}
+
+/* bande citation */
+.band{background:var(--sang);color:#F6ECE8;text-align:center}
+.band blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.6vw,72px);line-height:1.1;max-width:1100px;margin:0 auto}
+.band blockquote em{color:#F0C2C8}
+.band .cap{color:#DDBDB8;margin-top:36px}
+
+/* la séance */
+.seance-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.temps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--encre)}
+.temps>div{padding:28px 26px 0 0;position:relative}
+.temps>div+div{padding-left:26px;border-left:1px solid var(--filet)}
+.temps .n{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--sang)}
+.temps h4{font-size:34px;line-height:1.1;margin-top:10px}
+.temps p{color:var(--gris);margin-top:10px;font-size:15px}
+.temps .d{display:flex;align-items:center;gap:10px;margin-top:22px}
+.temps .d i{height:3px;border-radius:3px;background:var(--encre);width:calc(var(--m) * 2.4px)}
+.temps>div:nth-child(3) .d i{background:var(--sang)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:88px}
+.step{border-radius:18px;background:var(--ecru);padding:30px}
+.step .k{display:flex;justify-content:space-between;align-items:center}
+.step .k b{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1;color:var(--sang)}
+.step h4{font-size:28px;margin-top:22px}
+.step p{color:var(--gris);margin-top:8px;font-size:15px}
+@media (max-width:900px){.temps{grid-template-columns:repeat(2,minmax(0,1fr))}.temps>div:nth-child(3){padding-left:0;border-left:0}.temps>div:nth-child(n+3){margin-top:30px;border-top:1px solid var(--filet)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.temps{grid-template-columns:minmax(0,1fr)}.temps>div,.temps>div+div{padding-left:0;border-left:0;padding-right:0}.temps>div+div{margin-top:26px;border-top:1px solid var(--filet)}}
+
+/* maître */
+.mt{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,120px);align-items:start}
+.mt .por{position:sticky;top:110px}
+.mt .ph{aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--ecru)}
+.mt .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.04)}
+.mt .por .cap{display:flex;justify-content:space-between;margin-top:16px;color:var(--gris)}
+.mt .lead{font-family:var(--serif);font-size:clamp(23px,2vw,28px);line-height:1.4;margin-top:34px;max-width:34ch}
+.mt .b{color:var(--gris);margin-top:20px;max-width:56ch}
+.cv{margin-top:44px;border-top:1px solid var(--encre)}
+.cv div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--filet)}
+.cv strong{font-weight:400;display:block}
+.cv span{color:var(--gris)}
+.sig{font-family:var(--serif);font-style:italic;font-size:44px;margin-top:30px;line-height:1;color:var(--sang)}
+@media (max-width:860px){.mt{grid-template-columns:minmax(0,1fr)}.mt .por{position:static;max-width:420px}.cv div{grid-template-columns:minmax(0,1fr);gap:0}}
+
+/* calendrier */
+.cal{background:var(--ecru)}
+.cal .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(40px,6vw,100px)}
+.cal .intro{color:var(--gris);margin-top:24px;max-width:40ch}
+.cal .tabs{margin-top:36px;width:max-content;max-width:100%}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;width:76px;padding:16px 0;text-align:center;background:var(--blanc);border-radius:14px;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .3s,background .3s,color .3s}
+.day b{display:block;font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.1}
+.day span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.day:hover{box-shadow:inset 0 0 0 1px var(--gris)}
+.day[aria-pressed="true"]{background:var(--encre);color:var(--blanc)}
+.day[aria-pressed="true"] span{color:rgba(255,255,255,.6)}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{margin-top:24px}
+.slot{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 18px 18px 24px;border-radius:14px;background:var(--blanc);margin-bottom:8px;animation:fa .5s var(--out) both}
+.slot:nth-child(2){animation-delay:.05s}.slot:nth-child(3){animation-delay:.1s}
+.slot .h{font-family:var(--serif);font-size:26px;font-weight:300}
+.slot .f{line-height:1.4}
+.slot .f span{display:block;color:var(--gris);font-size:13px}
+.slot .full{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);padding-right:8px}
+@media (max-width:900px){.cal .inner{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.slot{grid-template-columns:minmax(0,1fr) auto;padding-left:18px}.slot .h{grid-column:1/-1;font-size:22px;margin-bottom:-8px}.tabs button{padding:0 14px;letter-spacing:.14em}}
+
+/* adresses */
+.adr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.adr div{border-top:1px solid var(--encre);padding-top:24px}
+.adr h4{font-size:36px;line-height:1.1}
+.adr .cap{margin-top:12px;color:var(--sang)}
+.adr p.mute{margin-top:10px;max-width:34ch}
+@media (max-width:760px){.adr{grid-template-columns:minmax(0,1fr);gap:36px}}
+
+/* faq */
+.fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(40px,6vw,100px)}
+.qa{border-bottom:1px solid var(--filet)}
+.qa:first-child{border-top:1px solid var(--encre)}
+.qa button{width:100%;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px 0;text-align:left;font-family:var(--serif);font-size:24px;font-weight:300}
+.qa i{flex:none;width:12px;height:12px;position:relative}
+.qa i::before,.qa i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--encre);transition:transform .5s var(--ease)}
+.qa i::after{transform:rotate(90deg)}
+.qa.open i::after{transform:rotate(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--out)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{color:var(--gris);padding-bottom:24px;max-width:62ch}
+@media (max-width:860px){.fq{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+footer{background:var(--encre);color:#CFCBC4;padding:96px 0 calc(env(safe-area-inset-bottom,0px) + 32px)}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.fcols h5{margin:0 0 18px;font-weight:400;color:var(--blanc)}
+.fcols ul{display:grid;gap:8px}
+.fcols a:hover{color:var(--blanc)}
+.fcols .sv{font-family:var(--serif);font-weight:300;font-size:32px;line-height:1.2;color:var(--blanc);max-width:18ch}
+.fwm{margin-top:96px;text-align:center;font-weight:400;font-size:clamp(28px,7.2vw,124px);letter-spacing:.32em;padding-left:.32em;line-height:1;color:var(--blanc);white-space:nowrap}
+.fleg{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:22px;border-top:1px solid #2c2c2c;font-size:12px}
+@media (max-width:860px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+
+/* révélation douce */
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity 1s var(--out),transform 1.1s var(--out)}
+.js .rv.in{opacity:1;transform:none}
+
+/* tiroir */
+.scrim{position:fixed;inset:0;z-index:180;background:rgba(21,20,19,.4);opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
+.scrim.open{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:190;width:min(560px,100%);background:var(--blanc);transform:translateX(100%);transition:transform .8s var(--ease);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:26px 36px}
+.dsteps{display:flex;gap:6px;padding:0 36px}
+.dsteps i{flex:1;height:2px;background:var(--filet);position:relative;overflow:hidden}
+.dsteps i::after{content:"";position:absolute;inset:0;background:var(--sang);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--out)}
+.dsteps i.on::after{transform:none}
+.dlab{padding:12px 36px 0;color:var(--gris)}
+.db{flex:1;overflow-y:auto;padding:30px 36px}
+.db>*{animation:fa .5s var(--out) both}
+.db h3{font-size:38px;line-height:1.1;margin-bottom:24px}
+.db h3 em{color:var(--sang)}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;border-radius:14px;box-shadow:inset 0 0 0 1px var(--filet);padding:20px 22px;margin-bottom:10px;transition:box-shadow .3s,background .3s}
+.opt:hover{box-shadow:inset 0 0 0 1px var(--gris)}
+.opt[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--sang);background:#FBF6F5}
+.opt b{display:block;font-family:var(--serif);font-weight:300;font-size:25px;line-height:1.15}
+.opt span span{display:block;color:var(--gris);font-size:13px;margin-top:2px}
+.opt em{font-style:normal;white-space:nowrap}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.fld label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gris)}
+.fld input,.fld select{border:0;border-bottom:1px solid var(--filet);padding:10px 0;font:300 17px var(--sans);background:transparent;border-radius:0;color:var(--encre);outline:none}
+.fld input:focus,.fld select:focus{border-bottom-color:var(--encre)}
+.picked{margin:-8px 0 22px;color:var(--sang)}
+.df{border-top:1px solid var(--filet);padding:20px 36px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.df .sum{line-height:1.4}
+.df .sum b{display:block;font-family:var(--serif);font-weight:300;font-size:22px}
+.df .sum span{color:var(--gris);font-size:12.5px}
+.done{text-align:center;padding-top:40px}
+.done svg{width:72px;height:72px;margin:0 auto 24px}
+.done svg *{stroke-dasharray:300;stroke-dashoffset:300;animation:dr 1.3s var(--ease) forwards}
+.done svg path{animation-delay:.4s}
+@keyframes dr{to{stroke-dashoffset:0}}
+@media (max-width:560px){.dh,.dsteps,.db,.df,.dlab{padding-left:22px;padding-right:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.foil .dw{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<div class="ann"><span class="cap">Réservations ouvertes · saison 2026 – 2027 · écoles, clubs et entreprises</span></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <nav aria-label="Navigation">
+      <button class="burger" id="burger" aria-label="Ouvrir le menu"><i></i><i></i></button>
+      <a class="cap u hm" href="#formats">Formats &amp; tarifs</a>
+      <a class="cap u hm" href="#seance">La séance</a>
+      <a class="cap u hm" href="#maitre">Le maître</a>
+    </nav>
+    <a class="wm" href="#top" aria-label="Maxime Gally, accueil"><b>Maxime Gally</b><span>Maître d'armes · Lyon</span></a>
+    <nav class="r" aria-label="Réservation">
+      <a class="cap u hm" href="#calendrier">Calendrier</a>
+      <button class="btn sm" data-book>Réserver</button>
+    </nav>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="x cap" id="menux">Fermer</button>
+  <ol>
+    <li><a href="#formats" data-close>Formats &amp; tarifs</a></li>
+    <li><a href="#seance" data-close>La séance</a></li>
+    <li><a href="#maitre" data-close>Le maître</a></li>
+    <li><a href="#calendrier" data-close>Calendrier</a></li>
+    <li><a href="#faq" data-close>Questions</a></li>
+  </ol>
+  <button class="btn" data-book>Réserver une séance</button>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <img src="hero.jpg" alt="Deux escrimeurs en tenue blanche, l'un en fente">
+    <div class="tx wrap">
+      <p class="cap fade" style="animation-delay:.2s">Maître d'armes diplômé d'État · Lyon</p>
+      <h1><span class="ln"><span style="animation-delay:.3s">L'escrime,</span></span><span class="ln"><span style="animation-delay:.42s"><em>chez vous.</em></span></span></h1>
+      <p class="sub fade" style="animation-delay:.7s">Maxime Gally intervient dans les écoles, les clubs et les entreprises. Il apporte tout le matériel ; vous choisissez un format et une date.</p>
+      <div class="cta fade" style="animation-delay:.85s"><a class="btn lt" href="#formats">Voir les formats et tarifs</a><button class="btn ow" data-book>Réserver</button></div>
+    </div>
+    <div class="side cap fade" style="animation-delay:1s"><span>Lyon &amp; Métropole</span><span>Paris pour les entreprises</span></div>
+  </section>
+
+  <div class="pub">
+    <div class="wrap">
+      <a href="#formats" data-tab="ecoles"><div><b>Écoles</b><span class="mute">Du CE2 au lycée, cycle EPS · dès 220 €</span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
+      <a href="#formats" data-tab="clubs"><div><b>Clubs</b><span class="mute">Initiations, stages, événements · dès 200 €</span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
+      <a href="#formats" data-tab="entreprises"><div><b>Entreprises</b><span class="mute">Séminaires et cohésion · dès 690 € HT</span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 10h14M12 5l5 5-5 5"/></svg></a>
+    </div>
+  </div>
+
+  <section class="sp">
+    <div class="wrap mf rv">
+      <svg class="mono" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M18 82 L82 18M82 82 L18 18"/><circle cx="26" cy="74" r="4.5"/><circle cx="74" cy="74" r="4.5"/></svg>
+      <p class="big">Un masque, une lame, et tout le monde repart à égalité. Depuis Lyon, Maxime Gally fait découvrir l'escrime <em>aux élèves</em> comme <em>aux équipes</em>, avec l'exigence d'une salle d'armes et le plaisir de transmettre.</p>
+      <div class="facts">
+        <div><b>Diplômé d'État</b><span>DEJEPS, maître d'armes</span></div>
+        <div><b>Tout fourni</b><span>Masques, vestes et armes</span></div>
+        <div><b>48 heures</b><span>Pour confirmer votre date</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="carte sp" id="formats">
+    <div class="wrap">
+      <div class="fh">
+        <div><p class="cap eye">Formats &amp; tarifs</p><h2 class="h2">Choisir <em>sa leçon</em></h2></div>
+        <div class="tabs" role="tablist" aria-label="Public" id="ftabs"><span class="th"></span><button role="tab" aria-selected="true" data-k="ecoles">Écoles</button><button role="tab" aria-selected="false" data-k="clubs">Clubs</button><button role="tab" aria-selected="false" data-k="entreprises">Entreprises</button></div>
+      </div>
+      <div class="menu-c" id="carte"></div>
+      <div class="fnote"><span id="fnote"></span><a class="u" href="#" data-book>Un projet sur mesure ? Demander un devis</a></div>
+    </div>
+  </section>
+
+  <section class="sp" id="savoir-faire">
+    <div class="wrap">
+      <div class="sf-h">
+        <div><p class="cap eye">Savoir-faire</p><h2 class="h2">Anatomie <em>d'un fleuret</em></h2></div>
+        <p>Avant le premier assaut, chacun apprend à connaître son arme. Survolez chaque partie : c'est ainsi que commence toute leçon avec Maxime.</p>
+      </div>
+      <div class="foil" id="foil">
+        <svg viewBox="0 0 1200 240" role="img" aria-label="Dessin technique d'un fleuret avec ses cinq parties">
+          <g fill="none" stroke="#151413" stroke-width="1.1" stroke-linecap="round">
+            <path class="dw" style="--l:120" d="M60 112 q-18 0 -18 13 q0 13 18 13 z"/>
+            <path class="dw" style="--l:330" d="M60 116 L210 112 L210 138 L60 134 Z"/>
+            <path class="dw" style="--l:120" d="M86 118 L86 132 M112 117 L112 133 M138 116 L138 134 M164 115 L164 135 M190 114 L190 136"/>
+            <path class="dw" style="--l:120" d="M210 109 L228 109 L228 141 L210 141"/>
+            <path class="dw" style="--l:330" d="M228 70 Q300 125 228 180"/>
+            <path class="dw" style="--l:60" d="M228 70 L228 180"/>
+            <path class="dw" style="--l:1900" d="M262 121 L1120 124 L1120 126 L262 129"/>
+            <circle class="dw" style="--l:40" cx="1128" cy="125" r="6"/>
+          </g>
+          <g font-family="Jost,sans-serif" font-size="11" letter-spacing="2.6" fill="#7A756D" stroke="#E2DCD3">
+            <g class="p" data-p="0"><line x1="48" y1="140" x2="48" y2="190"/><circle cx="48" cy="190" r="4"/><text class="lbl" x="48" y="218" text-anchor="middle" stroke="none">POMMEAU</text></g>
+            <g class="p" data-p="1"><line x1="140" y1="136" x2="140" y2="190"/><circle cx="140" cy="190" r="4"/><text class="lbl" x="140" y="218" text-anchor="middle" stroke="none">POIGNÉE</text></g>
+            <g class="p" data-p="2"><line x1="252" y1="70" x2="252" y2="40"/><circle cx="252" cy="40" r="4"/><text class="lbl" x="252" y="22" text-anchor="middle" stroke="none">COQUILLE</text></g>
+            <g class="p on" data-p="3"><line x1="690" y1="122" x2="690" y2="64"/><circle cx="690" cy="64" r="4"/><text class="lbl" x="690" y="46" text-anchor="middle" stroke="none">LAME · 90 CM</text></g>
+            <g class="p" data-p="4"><line x1="1128" y1="133" x2="1128" y2="190"/><circle cx="1128" cy="190" r="4"/><text class="lbl" x="1128" y="218" text-anchor="middle" stroke="none">BOUTON</text></g>
+          </g>
+        </svg>
+      </div>
+      <p class="pinfo" id="pinfo" aria-live="polite"><b>La lame</b>Souple et rectangulaire, elle ne touche qu'avec la pointe. C'est elle qu'on apprend d'abord à respecter, puis à maîtriser.</p>
+      <div class="specs">
+        <div><b>110 cm</b><span>longueur maximale</span></div>
+        <div><b>500 g</b><span>poids maximal</span></div>
+        <div><b>12 cm</b><span>diamètre de la coquille</span></div>
+        <div><b>14 m</b><span>longueur d'une piste</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sp">
+    <div class="wrap rv">
+      <p class="cap" style="margin:0 0 36px;color:#DDBDB8">Le mot du maître</p>
+      <blockquote>« Sur la piste, on oublie les rôles et les titres. <em>On apprend à observer, à oser, à faire confiance.</em> »</blockquote>
+      <p class="cap">Maxime Gally</p>
+    </div>
+  </section>
+
+  <section class="sp" id="seance">
+    <div class="wrap">
+      <div class="seance-h"><div><p class="cap eye">La séance</p><h2 class="h2">Quatre-vingt-dix minutes, <em>quatre temps</em></h2></div><p class="mute" style="max-width:40ch">Le déroulé d'une séance découverte, identique pour une classe, un club ou une équipe.</p></div>
+      <div class="temps">
+        <div class="rv"><span class="n">I.</span><h4>Le salut</h4><p>Accueil, équipement, règles de sécurité. On salue l'adversaire, l'arbitre et le public.</p><div class="d"><i style="--m:10"></i><span class="cap mute">10 min</span></div></div>
+        <div class="rv"><span class="n">II.</span><h4>La garde</h4><p>Position, marche, retraite, fente. On apprend à gérer la distance.</p><div class="d"><i style="--m:15"></i><span class="cap mute">15 min</span></div></div>
+        <div class="rv"><span class="n">III.</span><h4>L'assaut</h4><p>Assauts guidés en binômes, chacun à son rythme. Tout le monde se prend au jeu.</p><div class="d"><i style="--m:35"></i><span class="cap mute">35 min</span></div></div>
+        <div class="rv"><span class="n">IV.</span><h4>La poule</h4><p>Un mini-tournoi collectif, puis un temps pour partager ce qu'on a ressenti.</p><div class="d"><i style="--m:30"></i><span class="cap mute">30 min</span></div></div>
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="k"><b>01</b><span class="cap mute">Choisir</span></div><h4>Un format</h4><p>Un public, une durée, un prix affiché.</p></div>
+        <div class="step rv"><div class="k"><b>02</b><span class="cap mute">Réserver</span></div><h4>Un créneau</h4><p>Dans l'agenda de Maxime. Il confirme sous 48 heures.</p></div>
+        <div class="step rv"><div class="k"><b>03</b><span class="cap mute">Vivre</span></div><h4>La séance</h4><p>Il arrive avec tout le matériel. Vous venez en tenue de sport.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp" id="maitre" style="padding-top:0">
+    <div class="wrap mt">
+      <div class="por"><div class="ph"><img src="maxime.jpg" alt="Portrait de Maxime Gally en costume, tenant son diplôme d'État"></div><p class="cap"><span>Maxime Gally</span><span>Lyon</span></p></div>
+      <div>
+        <p class="cap eye">Le maître d'armes</p>
+        <h2 class="h2">L'exigence, <em>et le plaisir de transmettre</em></h2>
+        <p class="lead">Avec Maxime, l'escrime devient un terrain de rencontre : une discipline rendue accessible, chacun mis en confiance.</p>
+        <p class="b">Maître d'armes à Lyon et conseiller technique départemental, il enseigne aussi bien aux enfants qui tiennent leur premier fleuret qu'aux équipes venues se découvrir autrement. Il prépare chaque séance comme une leçon de salle d'armes.</p>
+        <div class="cv">
+          <div><span>Diplôme</span><p><strong>Diplôme d'État de la jeunesse, de l'éducation populaire et du sport</strong><span>Spécialité escrime</span></p></div>
+          <div><span>Depuis 2023</span><p><strong>Conseiller technique départemental</strong><span>Comité départemental d'escrime Rhône Métropole de Lyon</span></p></div>
+          <div><span>Depuis 2023</span><p><strong>Maître d'armes</strong><span>Masque de Fer de Lyon</span></p></div>
+          <div><span>2022 – 2024</span><p><strong>Maître d'armes en alternance</strong><span>Aviron Bayonnais</span></p></div>
+        </div>
+        <p class="sig">Maxime Gally</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cal sp" id="calendrier">
+    <div class="wrap inner">
+      <div>
+        <p class="cap eye">Calendrier</p>
+        <h2 class="h2">Les prochains <em>créneaux</em></h2>
+        <p class="intro">Choisissez une date, puis un créneau. Bientôt relié en direct à l'agenda de Maxime ; les dates présentées sont des exemples.</p>
+        <div class="tabs" role="tablist" aria-label="Public" id="ctabs"><span class="th"></span><button role="tab" aria-selected="true" data-k="ecoles">Écoles</button><button role="tab" aria-selected="false" data-k="clubs">Clubs</button><button role="tab" aria-selected="false" data-k="entreprises">Entreprises</button></div>
+      </div>
+      <div>
+        <div class="days" id="days" role="group" aria-label="Dates"></div>
+        <div class="slots" id="slots" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp">
+    <div class="wrap">
+      <p class="cap eye" style="margin-bottom:40px">Où nous trouver</p>
+      <div class="adr">
+        <div class="rv"><h4>Lyon &amp; Métropole</h4><p class="cap">Écoles · clubs · entreprises</p><p class="mute">Au gymnase, au club, dans vos locaux ou en salle d'armes. Déplacement inclus.</p></div>
+        <div class="rv"><h4>Paris</h4><p class="cap">Entreprises</p><p class="mute">Votre équipe est à Paris : Maxime vient avec tout le matériel.</p></div>
+        <div class="rv"><h4>Partout en France</h4><p class="cap">Séminaires sur demande</p><p class="mute">Là où l'espace s'y prête. Déplacement précisé au devis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp" id="faq" style="padding-top:0">
+    <div class="wrap fq">
+      <div><p class="cap eye">Service</p><h2 class="h2">Vos <em>questions</em></h2></div>
+      <div>
+        <div class="qa"><button aria-expanded="false">Faut-il avoir déjà pratiqué l'escrime ?<i></i></button><div class="ans"><div><p>Aucune expérience n'est nécessaire. On commence par la sécurité et les gestes essentiels, au rythme du groupe, enfants comme adultes.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false">Quel équipement faut-il prévoir ?<i></i></button><div class="ans"><div><p>Une tenue confortable et des chaussures de sport fermées. Masques, vestes et armes adaptées à l'âge sont fournis.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false">Où se déroulent les séances ?<i></i></button><div class="ans"><div><p>Dans le gymnase de l'école, la salle du club ou vos locaux. Surface, hauteur et sol sont vérifiés ensemble en amont.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false">Et si nous sommes plus de trente ?<i></i></button><div class="ans"><div><p>Un format sur mesure, avec ateliers et rotations, ajuste l'encadrement, la durée et le budget.</p></div></div></div>
+        <div class="qa"><button aria-expanded="false">Les déplacements sont-ils inclus ?<i></i></button><div class="ans"><div><p>À Lyon et dans la Métropole, oui. Pour les entreprises hors Lyon, le déplacement et la location éventuelle d'un lieu sont détaillés dans le devis, avant tout engagement.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><p class="sv">Une séance, et l'escrime ne vous quitte plus.</p><button class="btn ow" data-book style="margin-top:30px">Réserver une séance</button></div>
+      <div><h5 class="cap">Formats</h5><ul><li><a href="#formats" data-tab="ecoles">Écoles</a></li><li><a href="#formats" data-tab="clubs">Clubs</a></li><li><a href="#formats" data-tab="entreprises">Entreprises</a></li></ul></div>
+      <div><h5 class="cap">La maison</h5><ul><li><a href="#savoir-faire">Savoir-faire</a></li><li><a href="#maitre">Le maître</a></li><li><a href="#calendrier">Calendrier</a></li></ul></div>
+      <div><h5 class="cap">Lyon</h5><ul><li>Lyon &amp; Métropole</li><li>Paris pour les entreprises</li><li>France sur demande</li></ul></div>
+    </div>
+    <p class="fwm">Maxime Gally</p>
+    <div class="fleg"><span>Maître d'armes · Lyon</span><span>Proposition de site · Maison d'armes, version affinée</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Réservation" aria-hidden="true">
+  <div class="dh"><span class="cap">Réserver une séance</span><button id="dx" class="cap u">Fermer</button></div>
+  <div class="dsteps" id="dsteps"><i></i><i></i><i></i><i></i></div>
+  <p class="dlab cap" id="dlab"></p>
+  <div class="db" id="db"></div>
+  <div class="df"><div class="sum" id="dsum"></div><button class="btn" id="dnext">Continuer</button></div>
+</aside>
+
+<script>
+(function(){
+  const R=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  R.classList.add('js');
+
+  // en-tête
+  const hdr=$('#hdr');let ly=scrollY;
+  addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('sh',y>40);hdr.classList.toggle('hide',y>ly&&y>500&&!document.body.classList.contains('lock'));ly=y},{passive:true});
+
+  // révélations douces
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -4% 0px'});
+  $$('.rv,#foil').forEach(e=>io.observe(e));
+
+  // menu
+  const menu=$('#menu'),setMenu=o=>{menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',String(!o));document.body.classList.toggle('lock',o)};
+  $('#burger').onclick=()=>setMenu(true);$('#menux').onclick=()=>setMenu(false);
+  menu.querySelectorAll('[data-close],[data-book]').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+  // fleuret
+  const P=[['Le pommeau','Il visse et équilibre l\'arme. Bien serré, il rend la main plus légère.'],['La poignée','Droite, à la française, ou anatomique. On la tient du bout des doigts, jamais à pleine main.'],['La coquille','Elle protège la main. C\'est derrière elle que naît la parade.'],['La lame','Souple et rectangulaire, elle ne touche qu\'avec la pointe. C\'est elle qu\'on apprend d\'abord à respecter, puis à maîtriser.'],['Le bouton','La pointe de l\'arme. Au fleuret, seule une touche portée du bouton sur le buste compte.']];
+  $$('.foil .p').forEach(g=>{const f=()=>{$$('.foil .p').forEach(x=>x.classList.remove('on'));g.classList.add('on');const [t,d]=P[+g.dataset.p];$('#pinfo').innerHTML='<b>'+t+'</b>'+d};g.addEventListener('mouseenter',f);g.addEventListener('click',f)});
+
+  // onglets
+  function thumb(g){const on=g.querySelector('[aria-selected="true"]'),th=g.querySelector('.th');th.style.width=on.offsetWidth+'px';th.style.transform='translateX('+on.offsetLeft+'px)'}
+
+  // formats
+  const F={
+    ecoles:{lab:'Une école',sub:'Primaire, collège, lycée · Lyon et Métropole',items:[
+      {t:'Séance découverte',m:'1 h 30 · une classe, jusqu\'à 30 élèves',p:'220 €',u:'la séance',inc:['Initiation complète, du salut à la poule','Matériel adapté à l\'âge','Idéale pour une première fois']},
+      {t:'Cycle d\'escrime',m:'6 à 10 séances · intégré à l\'EPS',p:'1 200 €',u:'les 6 séances',hi:1,inc:['Progression sur plusieurs semaines','Contenus alignés sur le programme','Rencontre finale entre élèves']},
+      {t:'Journée sportive',m:'Demi-journée · plusieurs classes',p:'650 €',u:'la demi-journée',inc:['Ateliers en rotation','Fête d\'école, journée olympique','Encadrement adapté au nombre']}],
+      note:'Tarifs écoles donnés en exemple, à valider. Lyon et Métropole, déplacement inclus.',
+      sl:[['9 h 00','Séance découverte','1 h 30 · une classe',0],['10 h 45','Séance découverte','1 h 30 · une classe',0],['14 h 00','Cycle d\'escrime','séance 1 sur 6',1]]},
+    clubs:{lab:'Un club',sub:'Club sportif, centre de loisirs, association · Lyon et Métropole',items:[
+      {t:'Initiation',m:'1 h 30 · jusqu\'à 20 jeunes',p:'200 €',u:'la séance',inc:['Découverte encadrée, tous âges','Matériel fourni','Pour tester avant un stage']},
+      {t:'Stage vacances',m:'3 demi-journées · jusqu\'à 20 jeunes',p:'750 €',u:'le stage',hi:1,inc:['Progression sur trois jours','Petit tournoi et diplôme de fin','Pendant les vacances scolaires']},
+      {t:'Animation',m:'Demi-journée · public tournant',p:'600 €',u:'la demi-journée',inc:['Initiation en continu','Fête du club, forum des associations','Sécurité et encadrement inclus']}],
+      note:'Tarifs clubs donnés en exemple, à valider. Lyon et Métropole, déplacement inclus.',
+      sl:[['10 h 00','Initiation','1 h 30 · jusqu\'à 20',0],['14 h 00','Stage vacances','jour 1 sur 3',1],['16 h 00','Initiation','1 h 30 · jusqu\'à 20',0]]},
+    entreprises:{lab:'Une entreprise',sub:'Séminaire, cohésion · Lyon, Paris, France',items:[
+      {t:'La découverte',m:'90 min · 6 à 12 personnes',p:'690 €',u:'HT, le groupe',inc:['Initiation et premiers assauts','Mini-tournoi pour finir','En ouverture de séminaire']},
+      {t:'Le challenge',m:'2 h 30 · jusqu\'à 20 personnes',p:'1 290 €',u:'HT, le groupe',hi:1,inc:['Équipes, poules et phases finales','Débrief sur la cohésion','Remise de prix symbolique']},
+      {t:'La signature',m:'Demi-journée · jusqu\'à 30 personnes',p:'1 890 €',u:'HT, le groupe',inc:['Format scénarisé autour de vos enjeux','Ateliers, tournoi et cérémonie','Lieu d\'exception sur devis']}],
+      note:'Tarifs entreprises indicatifs, confirmés sur devis. Lyon, Paris et partout en France.',
+      sl:[['9 h 30','La signature','demi-journée',2],['14 h 00','Le challenge','2 h 30',1],['18 h 00','La découverte','90 min',0]]}
+  };
+  const carte=$('#carte'),ftabs=$('#ftabs');let fk='ecoles';
+  function fmt(k,anim){
+    fk=k;ftabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===k)));thumb(ftabs);
+    carte.classList.remove('sw');void carte.offsetWidth;if(anim)carte.classList.add('sw');
+    carte.innerHTML=F[k].items.map((it,i)=>'<article class="item'+(it.hi?' hi':'')+'"><div class="no"><i>N° '+(i+1)+'</i>'+(it.hi?'<span class="tag">Le plus choisi</span>':'<span class="cap">'+F[k].lab.replace('Une ','').replace('Un ','')+'</span>')+'</div><h3>'+it.t+'</h3><p class="m">'+it.m+'</p><div class="pr"><b>'+it.p+'</b><span>'+it.u+'</span></div><ul>'+it.inc.map(x=>'<li>'+x+'</li>').join('')+'</ul><button class="btn '+(it.hi?'lt':'o')+' block" data-i="'+i+'">Réserver ce format</button></article>').join('');
+    carte.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openBook(k,+b.dataset.i));
+    $('#fnote').textContent=F[k].note;
+  }
+  ftabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.k!==fk)fmt(b.dataset.k,true)});
+  $$('[data-tab]').forEach(a=>a.addEventListener('click',()=>{fmt(a.dataset.tab,true);setWho(a.dataset.tab)}));
+  fmt('ecoles');
+
+  // calendrier
+  const DAYS=[['Mar','1'],['Mer','2'],['Jeu','3'],['Ven','4'],['Lun','7'],['Mar','8'],['Mer','9'],['Jeu','10'],['Ven','11'],['Lun','14'],['Mar','15']];
+  let who='ecoles',dsel=2;const daysEl=$('#days'),slotsEl=$('#slots'),ctabs=$('#ctabs');
+  function cal(){
+    ctabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===who)));thumb(ctabs);
+    daysEl.innerHTML='';
+    DAYS.forEach((d,i)=>{const b=document.createElement('button');b.className='day';b.innerHTML='<span>'+d[0]+'</span><b>'+d[1]+'</b><span>déc.</span>';if(d[0]==='Mer'&&who!=='clubs')b.disabled=true;b.setAttribute('aria-pressed',String(i===dsel));b.onclick=()=>{dsel=i;cal()};daysEl.appendChild(b)});
+    slotsEl.innerHTML='';
+    F[who].sl.forEach((s,i)=>{const full=(dsel+i)%4===1;const r=document.createElement('div');r.className='slot';
+      r.innerHTML='<span class="h">'+s[0]+'</span><p class="f">'+s[1]+'<span>'+s[2]+'</span></p><div>'+(full?'<span class="full">Complet</span>':'<button class="btn o sm">Choisir</button>')+'</div>';
+      if(!full)r.querySelector('button').onclick=()=>openBook(who,s[3],DAYS[dsel][0]+' '+DAYS[dsel][1]+' déc. · '+s[0]);slotsEl.appendChild(r)});
+  }
+  function setWho(k){who=k;if(DAYS[dsel][0]==='Mer'&&k!=='clubs')dsel=2;cal()}
+  ctabs.querySelectorAll('button').forEach(b=>b.onclick=()=>setWho(b.dataset.k));
+  cal();
+
+  // faq
+  $$('.qa button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=!q.classList.contains('open');q.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))});
+
+  // tiroir de réservation
+  const dr=$('#drawer'),sc=$('#scrim'),db=$('#db'),sum=$('#dsum'),next=$('#dnext'),bars=$$('#dsteps i'),dlab=$('#dlab');
+  const LAB=['Public','Format','Date','Coordonnées'];let S={};
+  function render(){
+    bars.forEach((b,i)=>b.classList.toggle('on',i<=S.step));
+    dlab.textContent=S.step<4?'Étape '+(S.step+1)+' sur 4 · '+LAB[S.step]:'Demande envoyée';
+    next.hidden=false;next.textContent=S.step===3?'Envoyer la demande':'Continuer';
+    if(S.step===0){db.innerHTML='<h3>Pour <em>qui</em> est la séance ?</h3>'+Object.keys(F).map(k=>'<button class="opt" data-v="'+k+'" aria-pressed="'+(S.who===k)+'"><span><b>'+F[k].lab+'</b><span>'+F[k].sub+'</span></span></button>').join('');db.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{S.who=o.dataset.v;S.f=null;S.step=1;render()})}
+    if(S.step===1){db.innerHTML='<h3>Quel <em>format</em> ?</h3>'+F[S.who].items.map((it,i)=>'<button class="opt" data-i="'+i+'" aria-pressed="'+(S.f===i)+'"><span><b>'+it.t+'</b><span>'+it.m+'</span></span><em>'+it.p+(S.who==='entreprises'?' HT':'')+'</em></button>').join('')+'<button class="opt" data-i="-1" aria-pressed="'+(S.f===-1)+'"><span><b>Sur mesure</b><span>Plus de 30 personnes, projet particulier</span></span><em>Devis</em></button>';db.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{S.f=+o.dataset.i;render()})}
+    if(S.step===2){db.innerHTML='<h3><em>Quand</em> ?</h3>'+(S.date?'<p class="picked">Créneau retenu : '+S.date+'</p>':'')+'<div class="fld"><label for="d1">Date souhaitée</label><input id="d1" type="date" value="2026-12-08"></div><div class="fld"><label for="d2">Moment</label><select id="d2"><option>Matin</option><option>Après-midi</option><option>Fin de journée</option></select></div><div class="fld"><label for="d3">Participants</label><input id="d3" type="number" min="1" value="'+(S.who==='entreprises'?12:20)+'"></div>'}
+    if(S.step===3){db.innerHTML='<h3>Vos <em>coordonnées</em></h3><div class="fld"><label for="c1">Nom</label><input id="c1" autocomplete="name"></div><div class="fld"><label for="c2">'+({ecoles:'École',clubs:'Club',entreprises:'Entreprise'})[S.who]+'</label><input id="c2" autocomplete="organization"></div><div class="fld"><label for="c3">E-mail</label><input id="c3" type="email" autocomplete="email"></div><p class="mute" style="font-size:13px">Aucun paiement maintenant : Maxime confirme d\'abord chaque demande.</p>'}
+    if(S.step===4){db.innerHTML='<div class="done"><svg viewBox="0 0 100 100" fill="none" stroke="#6A1B24" stroke-width="1.5"><circle cx="50" cy="50" r="46"/><path d="M32 52 L45 64 L70 38"/></svg><h3>Demande <em>envoyée</em></h3><p class="mute">Maxime vous répond sous 48 heures pour confirmer le créneau. (Démonstration : rien n\'est envoyé pour l\'instant.)</p></div>';next.hidden=true}
+    const it=S.who&&S.f!=null?(S.f<0?{t:'Sur mesure',p:'Sur devis'}:F[S.who].items[S.f]):null;
+    sum.innerHTML=it?'<b>'+it.t+'</b><span>'+it.p+(S.f>=0&&S.who==='entreprises'?' HT':'')+(S.date?' · '+S.date:'')+'</span>':S.who?'<b>'+F[S.who].lab+'</b><span>Choisissez un format</span>':'<b>Votre sélection</b><span>Deux minutes, sans paiement</span>';
+  }
+  next.onclick=()=>{if(S.step===0&&!S.who)return;if(S.step===1&&S.f==null)return;S.step++;render()};
+  function openBook(w,f,date){S={step:w?(f!=null?2:1):0,who:w||null,f:f!=null?f:null,date:date||null};render();dr.classList.add('open');sc.classList.add('open');dr.setAttribute('aria-hidden','false');document.body.classList.add('lock')}
+  function close(){dr.classList.remove('open');sc.classList.remove('open');dr.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
+  window.openBook=openBook;
+  $$('[data-book]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openBook()}));
+  $('#dx').onclick=close;sc.onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'){close();setMenu(false)}});
+
+  const sz=()=>{thumb(ftabs);thumb(ctabs)};addEventListener('resize',sz);if(document.fonts)document.fonts.ready.then(sz);
+})();
+</script>
+</body>
+</html>
