@@ -351,6 +351,48 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
 @keyframes dr{to{stroke-dashoffset:0}}
 @media (max-width:560px){.dh,.dsteps,.db,.df,.dlab{padding-left:22px;padding-right:22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.foil .dw{stroke-dashoffset:0}}
+
+/* disponibilités */
+@media (min-width:901px){.cal .inner{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}}
+.pers{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:28px}
+.per{text-align:left;padding:14px 16px;border-radius:14px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--filet);transition:box-shadow .3s,background .3s,color .3s}
+.per b{display:block;font-stretch:118%;font-weight:600;font-size:18px;line-height:1.1}
+.per span{display:block;font-size:12px;color:var(--gris);margin-top:4px}
+.per:hover{box-shadow:inset 0 0 0 1px var(--gris)}
+.per[aria-pressed="true"]{background:var(--blanc);color:var(--noir);box-shadow:none}
+.per[aria-pressed="true"] span{color:var(--gris2)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:12.5px;color:var(--gris)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.lg-a{background:var(--s2);box-shadow:inset 0 0 0 1px var(--filet2)}
+.lg-s{background:var(--blanc)}
+.lg-r,.cell.taken{background:var(--s3)}
+.lg-p,.cell.busy{background:repeating-linear-gradient(135deg,var(--s3) 0 4px,transparent 4px 9px)}
+.pane[hidden]{display:none}
+.wk{display:grid;grid-template-columns:58px repeat(5,minmax(0,1fr));gap:6px}
+.wk .hd{text-align:center;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);padding-bottom:6px}
+.wk .t{font-size:12px;color:var(--gris);font-variant-numeric:tabular-nums;display:flex;align-items:center}
+.cell{height:40px;border-radius:10px;font-size:11.5px;font-weight:500;color:var(--gris);display:flex;align-items:center;justify-content:center;background:var(--s2);box-shadow:inset 0 0 0 1px var(--filet2);transition:background .25s,color .25s,box-shadow .25s}
+.cell.free:hover{box-shadow:inset 0 0 0 1.5px var(--rouge);color:var(--blanc)}
+.cell.off{background:transparent;box-shadow:inset 0 0 0 1px var(--filet);opacity:.5}
+.cell.busy,.cell.taken{box-shadow:none;cursor:not-allowed}
+.cell[aria-pressed="true"],.cell[aria-pressed="true"]:hover{background:var(--blanc);color:var(--noir);box-shadow:none}
+.per:disabled{opacity:.4;cursor:not-allowed}
+.hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:20px}
+.hr{padding:14px 12px;border-radius:14px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--filet2);text-align:left;transition:box-shadow .25s,background .25s,color .25s}
+.hr b{display:block;font-stretch:112%;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.hr span{font-size:11.5px;color:var(--gris)}
+.hr:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--rouge)}
+.hr:disabled{background:repeating-linear-gradient(135deg,var(--s3) 0 4px,transparent 4px 9px);box-shadow:none;cursor:not-allowed;opacity:.7}
+.hr[aria-pressed="true"]{background:var(--blanc);color:var(--noir);box-shadow:none}
+.hr[aria-pressed="true"] span{color:var(--gris2)}
+.wsum{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;padding:18px 20px;border-radius:18px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--filet)}
+.wsum p{line-height:1.45;font-weight:500}
+.wsum p span{display:block;font-size:13px;color:var(--gris);font-weight:400}
+.hours{margin-top:30px;border-top:1px solid var(--filet2)}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--filet);font-size:14px}
+.hours div span:last-child{color:var(--gris);font-variant-numeric:tabular-nums}
+@media (max-width:520px){.wk{grid-template-columns:40px repeat(5,minmax(0,1fr));gap:4px}.cell{height:36px;font-size:0;border-radius:8px}.wk .hd{letter-spacing:.06em;font-size:10px}.wk .t{font-size:11px}.wsum .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -367,7 +409,7 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
     </nav>
     <a class="wm" href="#top" aria-label="Maxime Galy, accueil"><b>Maxime Galy</b><span>Maître d'armes · Lyon</span></a>
     <nav class="r" aria-label="Réservation">
-      <a class="cap u hm" href="#calendrier">Calendrier</a>
+      <a class="cap u hm" href="#calendrier">Disponibilités</a>
       <button class="btn sm" data-book>Réserver</button>
     </nav>
   </div>
@@ -379,7 +421,7 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
     <li><a href="#formats" data-close>Mes services</a></li>
     <li><a href="#seance" data-close>La séance</a></li>
     <li><a href="#maitre" data-close>Le maître</a></li>
-    <li><a href="#calendrier" data-close>Calendrier</a></li>
+    <li><a href="#calendrier" data-close>Disponibilités</a></li>
     <li><a href="#faq" data-close>Questions</a></li>
   </ol>
   <button class="btn" data-book>Réserver une séance</button>
@@ -514,14 +556,31 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
   <section class="cal sp light" id="calendrier">
     <div class="wrap inner">
       <div>
-        <p class="cap eye">Calendrier</p>
-        <h2 class="h2">Les prochains <em>créneaux</em></h2>
-        <p class="intro">Choisissez une date, puis un créneau. Bientôt relié en direct à l'agenda de Maxime ; les dates présentées sont des exemples.</p>
-        <div class="tabs" role="tablist" aria-label="Public" id="ctabs"><span class="th"></span><button role="tab" aria-selected="true" data-k="ecoles">Écoles</button><button role="tab" aria-selected="false" data-k="sante">Santé</button><button role="tab" aria-selected="false" data-k="entreprises">Entreprises</button></div>
+        <p class="cap eye">Disponibilités</p>
+        <h2 class="h2">L'agenda <em>de Maxime</em></h2>
+        <p class="intro">Les écoles réservent un créneau chaque semaine, sur une ou plusieurs périodes scolaires. Les centres de santé et les particuliers peuvent aussi réserver une seule séance.</p>
+        <div class="tabs" role="tablist" aria-label="Type de réservation" id="ctabs"><span class="th"></span><button role="tab" aria-selected="true" data-k="annee">Chaque semaine</button><button role="tab" aria-selected="false" data-k="seance">Une séance</button></div>
+        <div class="hours">
+          <div><span>Lundi, mardi</span><span>8 h – 16 h</span></div>
+          <div><span>Mercredi, jeudi</span><span>8 h – 12 h</span></div>
+          <div><span>Vendredi</span><span>8 h – 17 h</span></div>
+        </div>
+        <div class="legend"><span><i class="lg-a"></i>Libre</span><span><i class="lg-s"></i>Votre choix</span><span><i class="lg-r"></i>Déjà réservé</span><span><i class="lg-p"></i>Périscolaire</span></div>
       </div>
       <div>
-        <div class="days" id="days" role="group" aria-label="Dates"></div>
-        <div class="slots" id="slots" aria-live="polite"></div>
+        <div class="pane" id="pane-annee">
+          <p class="cap mute">1. Les périodes · calendrier scolaire 2026 – 2027, zone A</p>
+          <div class="pers" id="pers"></div>
+          <p class="cap mute" style="margin:34px 0 14px">2. Le jour et l'heure · séances de 60 min</p>
+          <div class="wk" id="wk" role="group" aria-label="Créneaux de la semaine"></div>
+        </div>
+        <div class="pane" id="pane-seance" hidden>
+          <p class="cap mute" style="margin-bottom:14px">1. La date</p>
+          <div class="days" id="days" role="group" aria-label="Dates"></div>
+          <p class="cap mute" style="margin-top:30px">2. L'heure · séance de 60 min</p>
+          <div class="hrs" id="hrs" role="group" aria-label="Heures"></div>
+        </div>
+        <div class="wsum" aria-live="polite"><p id="wtxt"></p><button class="btn" id="wbtn" disabled>Réserver ce créneau</button></div>
       </div>
     </div>
   </section>
@@ -556,7 +615,7 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
     <div class="fcols">
       <div><p class="sv">Une séance, et l'escrime <em>ne vous quitte plus.</em></p><button class="btn r" data-book style="margin-top:30px">Réserver une séance</button></div>
       <div><h5 class="cap">Mes services</h5><ul><li><a href="#formats" data-tab="ecoles">Écoles</a></li><li><a href="#formats" data-tab="sante">Santé</a></li><li><a href="#formats" data-tab="entreprises">Entreprises</a></li></ul></div>
-      <div><h5 class="cap">La maison</h5><ul><li><a href="#savoir-faire">Savoir-faire</a></li><li><a href="#maitre">Le maître</a></li><li><a href="#calendrier">Calendrier</a></li></ul></div>
+      <div><h5 class="cap">La maison</h5><ul><li><a href="#savoir-faire">Savoir-faire</a></li><li><a href="#maitre">Le maître</a></li><li><a href="#calendrier">Disponibilités</a></li></ul></div>
       <div><h5 class="cap">Lyon</h5><ul><li>Lyon &amp; Métropole</li><li>Paris pour les entreprises</li><li>France sur demande</li></ul></div>
     </div>
     <p class="fwm">Maxime Galy</p>
@@ -631,20 +690,67 @@ footer{background:#050A17;color:var(--gris);padding:110px 0 calc(env(safe-area-i
   $$('[data-tab]').forEach(a=>a.addEventListener('click',()=>{fmt(a.dataset.tab,true);setWho(a.dataset.tab)}));
   fmt('ecoles');
 
-  // calendrier
-  const DAYS=[['Mar','1'],['Mer','2'],['Jeu','3'],['Ven','4'],['Lun','7'],['Mar','8'],['Mer','9'],['Jeu','10'],['Ven','11'],['Lun','14'],['Mar','15']];
-  let who='ecoles',dsel=2;const daysEl=$('#days'),slotsEl=$('#slots'),ctabs=$('#ctabs');
-  function cal(){
-    ctabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===who)));thumb(ctabs);
-    daysEl.innerHTML='';
-    DAYS.forEach((d,i)=>{const b=document.createElement('button');b.className='day';b.innerHTML='<span>'+d[0]+'</span><b>'+d[1]+'</b><span>déc.</span>';if(d[0]==='Mer'&&who!=='sante')b.disabled=true;b.setAttribute('aria-pressed',String(i===dsel));b.onclick=()=>{dsel=i;cal()};daysEl.appendChild(b)});
-    slotsEl.innerHTML='';
-    F[who].sl.forEach((s,i)=>{const full=(dsel+i)%4===1;const r=document.createElement('div');r.className='slot';
-      r.innerHTML='<span class="h">'+s[0]+'</span><p class="f">'+s[1]+'<span>'+s[2]+'</span></p><div>'+(full?'<span class="full">Complet</span>':'<button class="btn o sm">Choisir</button>')+'</div>';
-      if(!full)r.querySelector('button').onclick=()=>openBook(who,s[3],DAYS[dsel][0]+' '+DAYS[dsel][1]+' déc. · '+s[0]);slotsEl.appendChild(r)});
+  // disponibilités
+  const H=[[8,16],[8,16],[8,12],[8,12],[8,17]],JN=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'],JC=['Lun','Mar','Mer','Jeu','Ven'];
+  const busy=h=>h>=14&&h<16; // créneau déjà pris toute l'année
+  const PER=[['P1','2026-09-01','2026-10-16','1 sept. – 16 oct.'],['P2','2026-11-02','2026-12-18','2 nov. – 18 déc.'],['P3','2027-01-04','2027-02-12','4 janv. – 12 févr.'],['P4','2027-03-01','2027-04-09','1 mars – 9 avr.'],['P5','2027-04-26','2027-07-02','26 avr. – 2 juil.']];
+  const FERIES=['2026-11-11','2027-03-29','2027-05-06','2027-05-07','2027-05-17'];
+  const TAKEN={P1:['0-9','1-10','3-8','4-13'],P2:['0-9','1-10','4-9','4-16'],P3:['0-10','2-9','4-9'],P4:['1-8','3-10','4-16'],P5:['0-11','1-13','2-10']};
+  const hh=h=>h+' h 00',iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const pd=x=>{const [y,m,d]=x.split('-').map(Number);return new Date(y,m-1,d)};
+  function count(day,ps){let n=0;ps.forEach(k=>{const P=PER.find(x=>x[0]===k);for(let d=new Date(Math.max(pd(P[1]),TODAY));d<=pd(P[2]);d.setDate(d.getDate()+1))if(d.getDay()===day+1&&!FERIES.includes(iso(d)))n++});return n}
+  const TODAY=new Date(2026,11,7);let mode='annee',pers=['P3'],cell=null,dsel=0,hsel=null;
+  const ctabs=$('#ctabs'),wk=$('#wk'),persEl=$('#pers'),daysEl=$('#days'),hrsEl=$('#hrs'),wtxt=$('#wtxt'),wbtn=$('#wbtn');
+  const DAYS=[];for(let d=new Date(2026,11,7);DAYS.length<10;d.setDate(d.getDate()+1))if(d.getDay()>0&&d.getDay()<6)DAYS.push(new Date(d));
+  const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  function annee(){
+    persEl.innerHTML=PER.map(P=>'<button class="per" data-p="'+P[0]+'" aria-pressed="'+pers.includes(P[0])+'"'+(pd(P[2])<TODAY?' disabled':'')+'><b>Période '+P[0].slice(1)+'</b><span>'+(pd(P[2])<TODAY?'Terminée':P[3])+'</span></button>').join('');
+    persEl.querySelectorAll('.per:not(:disabled)').forEach(b=>b.onclick=()=>{const k=b.dataset.p;pers=pers.includes(k)?pers.filter(x=>x!==k):[...pers,k].sort();if(cell&&!ok(cell[0],cell[1]))cell=null;annee()});
+    let g='<span></span>'+JC.map(j=>'<span class="hd">'+j+'</span>').join('');
+    for(let h=8;h<17;h++){g+='<span class="t">'+h+' h</span>';for(let d=0;d<5;d++){
+      const inH=h>=H[d][0]&&h<H[d][1];let c='off',lab='',dis=1;
+      if(inH){if(busy(h)){c='busy';lab='Périscolaire'}else if(pers.some(k=>TAKEN[k].includes(d+'-'+h))){c='taken';lab='Réservé'}else{c='free';lab='Libre';dis=0}}
+      const on=cell&&cell[0]===d&&cell[1]===h;
+      g+='<button class="cell '+c+'" data-d="'+d+'" data-h="'+h+'"'+(dis?' disabled':'')+' aria-pressed="'+!!on+'" aria-label="'+JN[d]+' '+hh(h)+' : '+lab+'">'+(on?'Choisi':lab)+'</button>'}}
+    wk.innerHTML=g;
+    wk.querySelectorAll('.cell.free').forEach(b=>b.onclick=()=>{cell=[+b.dataset.d,+b.dataset.h];annee()});
+    sumUp();
   }
-  function setWho(k){who=k;if(DAYS[dsel][0]==='Mer'&&k!=='sante')dsel=2;cal()}
-  ctabs.querySelectorAll('button').forEach(b=>b.onclick=()=>setWho(b.dataset.k));
+  const ok=(d,h)=>h>=H[d][0]&&h<H[d][1]&&!busy(h)&&!pers.some(k=>TAKEN[k].includes(d+'-'+h));
+  function seance(){
+    daysEl.innerHTML='';
+    DAYS.forEach((d,i)=>{const b=document.createElement('button');b.className='day';b.innerHTML='<span>'+JC[d.getDay()-1]+'</span><b>'+d.getDate()+'</b><span>'+MOIS[d.getMonth()]+'</span>';b.setAttribute('aria-pressed',String(i===dsel));b.onclick=()=>{dsel=i;hsel=null;seance()};daysEl.appendChild(b)});
+    const d=DAYS[dsel],wd=d.getDay()-1;let g='';
+    for(let h=H[wd][0];h<H[wd][1];h++){const pe=busy(h),t=pe||(d.getDate()+h)%5===0;g+='<button class="hr" data-h="'+h+'"'+(t?' disabled':'')+' aria-pressed="'+(hsel===h)+'"><b>'+hh(h)+'</b><span>'+(pe?'Périscolaire':t?'Déjà réservé':'jusqu\'à '+(h+1)+' h')+'</span></button>'}
+    hrsEl.innerHTML=g;hrsEl.querySelectorAll('.hr:not(:disabled)').forEach(b=>b.onclick=()=>{hsel=+b.dataset.h;seance()});
+    sumUp();
+  }
+  function sumUp(){
+    let t='',sub='';
+    if(mode==='annee'){
+      if(!pers.length){t='Choisissez au moins une période';sub='Vous pouvez en cocher plusieurs.'}
+      else if(!cell){t='Choisissez un créneau libre';sub='Période'+(pers.length>1?'s ':' ')+pers.map(x=>x.slice(1)).join(', ')+' · les cases libres le sont sur toutes les périodes cochées.'}
+      else{const n=count(cell[0],pers);t='Tous les '+JN[cell[0]].toLowerCase()+'s, '+hh(cell[1])+' – '+hh(cell[1]+1);sub='Période'+(pers.length>1?'s ':' ')+pers.map(x=>x.slice(1)).join(', ')+' · '+n+' séances (jours fériés retirés)'}
+      wbtn.disabled=!(pers.length&&cell);
+    }else{
+      const d=DAYS[dsel];
+      if(hsel==null){t='Choisissez une heure';sub=JN[d.getDay()-1]+' '+d.getDate()+' '+MOIS[d.getMonth()]}
+      else{t=JN[d.getDay()-1]+' '+d.getDate()+' '+MOIS[d.getMonth()]+', '+hh(hsel)+' – '+hh(hsel+1);sub='Une séance de 60 min'}
+      wbtn.disabled=hsel==null;
+    }
+    wtxt.innerHTML=t+'<span>'+sub+'</span>';
+  }
+  wbtn.onclick=()=>{
+    if(mode==='annee'){const n=count(cell[0],pers);openBook('ecoles',1,'Tous les '+JN[cell[0]].toLowerCase()+'s, '+hh(cell[1])+' · P'+pers.map(x=>x.slice(1)).join(', P')+' · '+n+' séances')}
+    else{const d=DAYS[dsel];openBook(null,null,JC[d.getDay()-1]+' '+d.getDate()+' '+MOIS[d.getMonth()]+' · '+hh(hsel))}
+  };
+  function cal(){
+    ctabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===mode)));thumb(ctabs);
+    $('#pane-annee').hidden=mode!=='annee';$('#pane-seance').hidden=mode!=='seance';
+    mode==='annee'?annee():seance();
+  }
+  function setWho(k){mode=k==='ecoles'?'annee':'seance';cal()}
+  ctabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.k;cal()});
   cal();
 
   // faq
